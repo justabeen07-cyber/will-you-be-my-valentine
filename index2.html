@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
+<style>
+body {
+  background: pink;
+  font-family: 'Comic Sans MS', cursive;
+  text-align: center;
+  padding: 20px;
+}
+h1 {
+  color: deeppink;
+}
+.question {
+  background: #fff0f5;
+  padding: 15px;
+  margin: 15px;
+  border-radius: 15px;
+}
+input, textarea {
+  width: 90%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid hotpink;
+}
+button {
+  background: hotpink;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 20px;
+  font-size: 16px;
+}
+.popup {
+  display: none;
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Valentine Quiz 💖</h1>
+
+<div class="question">Where we meet?<br>
+<input id="q1"></div>
+
+<div class="question">What's our first meet up in Chennai?<br>
+<input id="q2"></div>
+
+<div class="question">What makes me angry?<br>
+<input id="q3"></div>
+
+<div class="question">What makes me happy?<br>
+<input id="q4"></div>
+
+<div class="question">Can you change your behaviour for me? What behaviour?<br>
+<textarea id="q5"></textarea></div>
+
+<div class="question">What's the first gift I gave you?<br>
+<input id="q6"></div>
+
+<div class="question">Will you be my Valentine? 💝<br>
+<button onclick="yes()">YES 💖</button>
+</div>
+
+<button onclick="submitQuiz()">Submit 💌</button>
+
+<div id="popup" class="popup"></div>
+
+<script>
+function showPopup(msg) {
+  let p = document.getElementById("popup");
+  p.innerHTML = msg;
+  p.style.display = "block";
+  setTimeout(() => p.style.display = "none", 2500);
+}
+
+function submitQuiz() {
+  let answers = {
+    q1: "school",
+    q2: "vr mall",
+    q3: "not obeying my words",
+    q4: "sleep and food",
+    q6: "pen"
+  };
+
+  let correct = true;
+
+  for (let key in answers) {
+    let userAns = document.getElementById(key).value.toLowerCase().trim();
+    if (userAns !== answers[key]) {
+      showPopup("😡 WRONG ANSWER! 👋💥");
+      correct = false;
+      return;
+    }
+  }
+
+  showPopup("💋💖 CORRECT! LOVE YOU 😘💞");
+}
+
+function yes() {
+  showPopup("💖 YES ACCEPTED 😘💍");
+}
+</script>
+
+</body>
+</html>
